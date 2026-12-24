@@ -34,3 +34,13 @@ INSERT INTO seance_tag (seance_id, tag_id) VALUES
 INSERT INTO utilisateurs (nom, email, mot_de_passe, role, actif) VALUES
     ('Admin AstroNight', 'zoe.m@example.net', '$2y$10$eYHL46404qw412f4kutWie1ftSXYV/JyeliUyVnRkhoxkvK5p3lve', 'admin', 1),
     ('Léa Martin', 'zara.m@example.net', '$2y$10$tysAykUuW10jmgqYzCPoiOG3kTxRT8yifXS0yIBPfHRoGXD0G8D.m', 'visiteur', 1);
+
+INSERT INTO reservation_seance (reservation_id, seance_id, quantite, prix_unitaire) VALUES
+    (1, 1, 2, 12.00),
+    (1, 2, 1, 15.00),
+    (2, 3, 1, 25.00),
+    (2, 4, 2, 8.00);
+
+ INSERT INTO reservations (utilisateur_id, statut, total) VALUES
+    (1, 'confirmee', 240.00),
+    (2, 'annulee_meteo', 85.00);
