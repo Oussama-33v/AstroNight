@@ -1,20 +1,12 @@
 <?php
-$host   = getenv('DB_HOST');
+$servername = getenv('DB_HOST');
+$username = getenv('DB_USER');
+$password = getenv('DB_PASS');
 $dbname = getenv('DB_NAME');
-$user   = getenv('DB_USER');
-$pass   = getenv('DB_PASS');
 
 try {
-    $pdo = new PDO(
-        'mysql:host=' . $host . ';dbname=' . $dbname . ';charset=utf8mb4',
-        $user,
-        $pass,
-        [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]
-    );
-} catch (PDOException $e) {
-    die('Erreur de connexion à la base de données.');
+  $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+  // set the PDO error mode to exception
+  } catch(PDOException $e) {
+  echo "Connection failed: " . $e->getMessage();
 }
