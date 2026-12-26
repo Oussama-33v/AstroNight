@@ -122,7 +122,16 @@ unset($_SESSION['flash']);
                                         >
                                             Modifier
                                         </a>
-                                        <!-- Le bouton supprimer sera ajouté à l'étape 6 -->
+                                        <form method="POST" action="delete.php" class="inline"
+                                            onsubmit="return confirm('Supprimer cette séance ?');">
+                                            <input type="hidden" name="id" value="<?= (int) $s['id'] ?>">
+                                            <button
+                                                type="submit"
+                                                class="inline-block text-xs font-medium text-rose-400 hover:text-rose-300 border border-rose-500/30 hover:border-rose-400/60 bg-rose-500/5 px-3 py-1.5 rounded-lg transition cursor-pointer"
+                                            >
+                                                Supprimer
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
